@@ -1,20 +1,35 @@
 package cz.cvut.fel.zavadmak.engine.scenario;
 
 public class ScenarioMeta {
+    private String id;
     private String title;
-    private String description;
+    private String previewImagePath;
+    private String progression;
 
-    public ScenarioMeta() {
-        this("", "");
+    public ScenarioMeta(String id) {
+        this(id, "", "");
     }
 
-    public ScenarioMeta(String title) {
-        this(title, "");
+    public ScenarioMeta(String id, String title) {
+        this(id, title, "");
     }
 
-    public ScenarioMeta(String title, String description) {
+    public ScenarioMeta(String id, String title, String previewImagePath) {
         this.title = title;
-        this.description = description;
+        this.previewImagePath = previewImagePath;
+        this.id = id;
+    }
+
+    public void setProgression(String progression) {
+        this.progression = progression;
+    }
+
+    public String getProgression() {
+        return progression == null ? "" : progression;
+    }
+
+    public String getId() {
+        return id;
     }
 
     public String getTitle() {
@@ -25,11 +40,11 @@ public class ScenarioMeta {
         this.title = title;
     }
 
-    public String getDescription() {
-        return description;
+    public String getPreviewImagePath() {
+        return previewImagePath;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setPreviewImagePath(String previewImagePath) {
+        this.previewImagePath = previewImagePath;
     }
 }

@@ -8,7 +8,7 @@ import javafx.scene.canvas.GraphicsContext;
 public class FollowCamera extends Camera {
     private GameObject target;
     private GraphicsContext gc;
-    private double speed = .08;
+    private double speed = 2;
 
     Vector offset = new Vector(1, 1);
     double smoothTime = 0.25;
@@ -34,12 +34,6 @@ public class FollowCamera extends Camera {
         double renderX = gameObject.getWorldX() - this.worldPos.getX();
         double renderY = gameObject.getWorldY() - this.worldPos.getY();
         gc.drawImage(gameObject.getMaterial(), renderX * gameObject.getMaterial().getWidth(), renderY * gameObject.getMaterial().getHeight());
-    }
-
-    public void renderPlayer(GameObject gameObject) {
-        double renderX = gameObject.getWorldX() - this.worldPos.getX();
-        double renderY = gameObject.getWorldY() - this.worldPos.getY();
-        gc.drawImage(gameObject.getMaterial(), renderX, renderY);
     }
 
     public void follow(GameObject gameObject) {

@@ -67,10 +67,10 @@ public class WorldController extends AnimationTimer implements ViewController {
     @Override
     public void startHandling() {
         if (graphicsContext != null) {
-//            followCamera.setGraphicsContext(graphicsContext);
+            followCamera.setGraphicsContext(graphicsContext);
             super.start();
         } else {
-            System.err.println("Please set graphics context before starting");
+            LOGGER.warning("Set graphics context before starting");
         }
     }
 
@@ -136,12 +136,14 @@ public class WorldController extends AnimationTimer implements ViewController {
      * Load save
      *
      * @param saveName The save name
+     * @return NULL if save is not loaded, The name of scenario otherwise
      */
-    public String loadSave(String saveName) throws Exception {
+    public String loadSave(String saveName) {
         String savesDir = "saves";
         SaveHelper saveHelper = new SaveHelper(savesDir, saveName);
         if (!saveHelper.load()) {
-            throw new Exception("Save is not loaded");
+            LOGGER.warning("Save is not loaded");
+            return null;
         }
         // Get player data
         PlayerMeta playerMeta = saveHelper.getPlayer();
@@ -188,7 +190,7 @@ public class WorldController extends AnimationTimer implements ViewController {
         // Move player
         theWorld.getPlayer().move();
         // Move camera
-//        followCamera.move(deltaTime);
+        followCamera.move(deltaTime);
     }
 
     /**
@@ -200,13 +202,13 @@ public class WorldController extends AnimationTimer implements ViewController {
         clearGC(gc);
 
         theWorld.getLayer(World.Layer.BACKGROUND).forEach((GameObject obj) -> {
-//            followCamera.render(obj);
-            gc.drawImage(obj.getMaterial(),
-                    obj.getWorldX() * obj.getMaterial().getWidth(),
-                    obj.getWorldY() * obj.getMaterial().getHeight());
+            followCamera.render(obj);
+//            gc.drawImage(obj.getMaterial(),
+//                    obj.getWorldX() * obj.getMaterial().getWidth(),
+//                    obj.getWorldY() * obj.getMaterial().getHeight());
         });
-        gc.drawImage(theWorld.getPlayer().getMaterial(), theWorld.getPlayer().getWorldX(), theWorld.getPlayer().getWorldY());
-//        followCamera.renderPlayer(theWorld.getPlayer());
+//        gc.drawImage(theWorld.getPlayer().getMaterial(), theWorld.getPlayer().getWorldX(), theWorld.getPlayer().getWorldY());
+        followCamera.render(theWorld.getPlayer());
     }
 
     /**
