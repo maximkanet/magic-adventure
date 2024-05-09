@@ -1,17 +1,14 @@
 package cz.cvut.fel.zavadmak.game;
 
+import cz.cvut.fel.zavadmak.game.physics.BoxCollider;
 import cz.cvut.fel.zavadmak.game.utils.Vector;
 
 public abstract class Entity extends GameObject {
-    /**
-     * The direction vector
-     */
-    protected final Vector direction;
     protected double healthPoints;
     protected Vector velocity;
+    protected final BoxCollider collider = new BoxCollider();
 
     public Entity(double healthPoints) {
-        direction = new Vector(1, 0);
         velocity = new Vector();
         this.healthPoints = healthPoints;
     }
@@ -23,17 +20,25 @@ public abstract class Entity extends GameObject {
         }
     }
 
+    public double getHealthPoints() {
+        return healthPoints;
+    }
+
+    public void setHealthPoints(double healthPoints) {
+        this.healthPoints = healthPoints;
+    }
+
     abstract public void move();
 
     public Vector getVelocity() {
         return velocity;
     }
 
-    public void setDirection(Vector direction) {
-        this.direction.set(direction.getX(), direction.getY());
+    public void setVelocity(Vector velocity) {
+        this.velocity.set(velocity);
     }
 
-    public Vector getDirection() {
-        return direction;
+    public BoxCollider getCollider() {
+        return collider;
     }
 }

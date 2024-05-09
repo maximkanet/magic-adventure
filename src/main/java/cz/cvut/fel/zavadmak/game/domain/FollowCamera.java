@@ -1,6 +1,7 @@
 package cz.cvut.fel.zavadmak.game;
 
 import cz.cvut.fel.zavadmak.game.utils.Vector;
+import javafx.scene.canvas.GraphicsContext;
 
 import java.util.logging.Logger;
 
@@ -22,12 +23,12 @@ public class FollowCamera extends Camera {
      */
     private double maxSpeed = 1;
 
-    public FollowCamera(double width, double height) {
-        this(width, height, null);
+    public FollowCamera() {
+        this(null);
     }
 
-    public FollowCamera(double width, double height, GameObject trackedObject) {
-        super(width, height);
+
+    public FollowCamera(GameObject trackedObject) {
         this.trackedObject = trackedObject;
     }
 
@@ -42,6 +43,7 @@ public class FollowCamera extends Camera {
 
     /**
      * Get follow gameObject
+     *
      * @return GameObject
      */
     public GameObject getFollowObject() {
@@ -54,20 +56,35 @@ public class FollowCamera extends Camera {
             LOGGER.info("No object to follow");
             return;
         }
-        // Calculate center coordinates of camera
-        Vector offset = new Vector(width / 2, height / 2);
-
         // Prepare data for smooth damp
-        Vector source = this.transform.getPosition().plus(offset);
-        Vector target = trackedObject.getTransform().getPosition();
+        Vector source = this.worldPos;
+        Vector target = trackedObject.getWorldPos();
         double smoothTime = speed * deltaTime;
         double maxSpeed = 100000;
         Vector velocity = new Vector(0, 0);
 
         // change camera position
-        transform.getPosition().set(
-                Vector.smoothDamp(source, target, velocity, smoothTime, maxSpeed * 1000, deltaTime).minus(offset));
+        Vector newCameraPos = Vector.smoothDamp(source, target, velocity, smoothTime, maxSpeed * 1000, deltaTime);
+        worldPos.set(newCameraPos);
     }
 
+    @Override
+    public Vector getProjection(GameObject obj) {
+        Vector screenOriginInWorld = worldPos.minus(new Vector(width / 2, height / 2));
+        return obj.getWorldPos().minus(screenOriginInWorld);
+    }
+
+    private long lastTime = System.nanoTime();
+    @Override
+    public void update(long now) {
+        long deltaTime = now - lastTime;
+        lastTime = now;
+        move(deltaTime);
+    }
+
+    @Override
+    public void draw(GraphicsContext gc, Vector screenPos) {
+
+    }
 
 }
