@@ -31,14 +31,22 @@ public class Vector {
         set(v.getX(), v.getY());
     }
 
-    public Vector add(double dx, double dy) {
-        x += dx;
-        y += dy;
-        return this;
+    public void add(Vector other) {
+        add(other.x, other.y);
     }
 
-    public Vector add(Vector other) {
-        return add(other.x, other.y);
+    public void add(double dx, double dy) {
+        x += dx;
+        y += dy;
+    }
+
+    public void multiply(double m) {
+        this.x *= m;
+        this.y *= m;
+    }
+
+    public void normalize() {
+        this.set(this.normalized());
     }
 
     public Vector minus(Vector v) {
@@ -57,22 +65,20 @@ public class Vector {
         return plus(v.getX(), v.getY());
     }
 
-    public Vector multiply(double m) {
-        this.x *= m;
-        this.y *= m;
-        return this;
-    }
-
     public static Vector multiply(Vector v, double m) {
         return new Vector(v.getX() * m, v.getY() * m);
     }
 
+    public static double sqrMagnitude(Vector vector) {
+        return Math.sqrt(magnitude(vector));
+    }
+
     public static double magnitude(Vector vector) {
-        return Math.sqrt(vector.x * vector.x + vector.y * vector.y);
+        return vector.x * vector.x + vector.y * vector.y;
     }
 
     public Vector normalized() {
-        double mag = Vector.magnitude(this);
+        double mag = Vector.sqrMagnitude(this);
         if (mag > kEpsilon) {
             // normalized vector
             return new Vector(this.x / mag, this.y / mag);
@@ -80,6 +86,70 @@ public class Vector {
             // zero vector
             return new Vector(0, 0);
         }
+    }
+
+    public static double length(Vector v) {
+        return Math.sqrt(v.x * v.x + v.y * v.y);
+    }
+
+    public static double distance(Vector vA, Vector vB) {
+        return length(vA.minus(vB));
+    }
+
+    public static double dot(Vector a, Vector b) {
+        return a.x * b.x + a.y * b.y;
+    }
+
+    public static double cross(Vector a, Vector b) {
+        return a.x * b.y - a.y * b.x;
+    }
+
+    public static double clamp(double value, double min, double max) {
+        if(min == max)
+        {
+            return min;
+        }
+
+        if(min > max)
+        {
+            throw new IllegalArgumentException("min is greater than the max.");
+        }
+
+        if(value < min)
+        {
+            return min;
+        }
+
+        if(value > max)
+        {
+            return max;
+        }
+
+        return value;
+    }
+
+    public static int clamp(int value, int min, int max) {
+        if(min == max)
+        {
+            return min;
+        }
+
+        if(min > max)
+        {
+            throw new IllegalArgumentException("min is greater than the max.");
+        }
+
+        if(value < min)
+        {
+            return min;
+        }
+
+        if(value > max)
+        {
+            return max;
+        }
+
+        return value;
     }
 
     public static Vector smoothDamp(Vector current, Vector target, Vector currentVelocity, double smoothTime, double maxSpeed, long deltaTime) {
@@ -136,6 +206,10 @@ public class Vector {
         }
 
         return new Vector(output_x, output_y);
+    }
+
+    public Vector copy() {
+        return new Vector(x, y);
     }
 
     @Override
