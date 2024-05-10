@@ -37,7 +37,10 @@ public class BoxCollider implements Collider {
     }
 
     public Vector getNormal() {
-        return this.normal;
+        return new Vector(this.normal.getX(), this.normal.getY());
+    }
+    public void setNormal(Vector v) {
+        normal.set(v.normalized());
     }
 
     public Vector getWorldPos() {
