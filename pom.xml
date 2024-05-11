@@ -40,8 +40,8 @@
                 <version>3.8.0</version>
                 <configuration>
                     <release>11</release>
-                    <source>16</source>
-                    <target>16</target>
+                    <source>21</source>
+                    <target>21</target>
                 </configuration>
             </plugin>
             <plugin>
@@ -54,7 +54,7 @@
                         <!-- Usage: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>cz.cvut.fel.zavadmak.magic_adventure.MagicAdventure</mainClass>
+                            <mainClass>com.zavadmak.game.MagicAdventure</mainClass>
 <!--                            <mainClass>cz.cvut.fel.zavadmak.editor.EditorWindow</mainClass>-->
                         <!-- <commandlineArgs></commandlineArgs>-->
                         </configuration>
