@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.domain;
+package com.zavadmak.game.domain;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 
 public abstract class GameObject {

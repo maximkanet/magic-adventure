@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.domain;
+package com.zavadmak.game.domain;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 
 import java.util.logging.Logger;
@@ -75,6 +75,7 @@ public class FollowCamera extends Camera {
     }
 
     private long lastTime = System.nanoTime();
+
     @Override
     public void update(long now) {
         long deltaTime = now - lastTime;

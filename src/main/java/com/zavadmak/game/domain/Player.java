@@ -1,7 +1,7 @@
-package cz.cvut.fel.zavadmak.game.domain;
+package com.zavadmak.game.domain;
 
-import cz.cvut.fel.zavadmak.game.input.Input;
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.input.Input;
+import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
 
@@ -73,7 +73,7 @@ public class Player extends Entity {
         drawAxis(gc, screenPos);
     }
 
-    public void drawAxis(GraphicsContext gc, Vector originScreenPos){
+    public void drawAxis(GraphicsContext gc, Vector originScreenPos) {
         gc.beginPath();
         gc.moveTo(originScreenPos.getX(), originScreenPos.getY());
         gc.lineTo(originScreenPos.getX() + 80, originScreenPos.getY());

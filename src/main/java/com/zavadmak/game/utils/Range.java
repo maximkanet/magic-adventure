@@ -1,4 +1,4 @@
-package cz.cvut.fel.zavadmak.game.utils;
+package com.zavadmak.game.utils;
 
 public class Range {
     private final double min, max;

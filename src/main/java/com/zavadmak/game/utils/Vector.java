@@ -1,4 +1,4 @@
-package cz.cvut.fel.zavadmak.game.utils;
+package com.zavadmak.game.utils;
 
 public class Vector {
     private double x;
@@ -105,23 +105,19 @@ public class Vector {
     }
 
     public static double clamp(double value, double min, double max) {
-        if(min == max)
-        {
+        if (min == max) {
             return min;
         }
 
-        if(min > max)
-        {
+        if (min > max) {
             throw new IllegalArgumentException("min is greater than the max.");
         }
 
-        if(value < min)
-        {
+        if (value < min) {
             return min;
         }
 
-        if(value > max)
-        {
+        if (value > max) {
             return max;
         }
 
@@ -129,23 +125,19 @@ public class Vector {
     }
 
     public static int clamp(int value, int min, int max) {
-        if(min == max)
-        {
+        if (min == max) {
             return min;
         }
 
-        if(min > max)
-        {
+        if (min > max) {
             throw new IllegalArgumentException("min is greater than the max.");
         }
 
-        if(value < min)
-        {
+        if (value < min) {
             return min;
         }
 
-        if(value > max)
-        {
+        if (value > max) {
             return max;
         }
 

@@ -1,7 +1,7 @@
-package cz.cvut.fel.zavadmak.game.domain;
+package com.zavadmak.game.domain;
 
-import cz.cvut.fel.zavadmak.game.physics.BoxCollider;
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.physics.BoxCollider;
+import com.zavadmak.game.utils.Vector;
 
 public abstract class Entity extends GameObject {
     protected Vector velocity;
@@ -22,5 +22,6 @@ public abstract class Entity extends GameObject {
     public BoxCollider getCollider() {
         return collider;
     }
+
     abstract public void move();
 }

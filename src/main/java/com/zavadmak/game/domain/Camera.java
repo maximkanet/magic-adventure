@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.domain;
+package com.zavadmak.game.domain;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 
 public abstract class Camera extends GameObject {
     protected double width, height;
