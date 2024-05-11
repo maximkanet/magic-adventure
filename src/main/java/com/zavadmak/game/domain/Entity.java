@@ -1,34 +1,15 @@
-package cz.cvut.fel.zavadmak.game;
+package cz.cvut.fel.zavadmak.game.domain;
 
 import cz.cvut.fel.zavadmak.game.physics.BoxCollider;
 import cz.cvut.fel.zavadmak.game.utils.Vector;
 
 public abstract class Entity extends GameObject {
-    protected double healthPoints;
     protected Vector velocity;
     protected final BoxCollider collider = new BoxCollider();
 
-    public Entity(double healthPoints) {
+    public Entity() {
         velocity = new Vector();
-        this.healthPoints = healthPoints;
     }
-
-    public void damage(double points) {
-        healthPoints -= points;
-        if (healthPoints < 0) {
-            healthPoints = 0;
-        }
-    }
-
-    public double getHealthPoints() {
-        return healthPoints;
-    }
-
-    public void setHealthPoints(double healthPoints) {
-        this.healthPoints = healthPoints;
-    }
-
-    abstract public void move();
 
     public Vector getVelocity() {
         return velocity;
@@ -41,4 +22,5 @@ public abstract class Entity extends GameObject {
     public BoxCollider getCollider() {
         return collider;
     }
+    abstract public void move();
 }

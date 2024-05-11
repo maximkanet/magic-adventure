@@ -1,7 +1,6 @@
-package cz.cvut.fel.zavadmak.game;
+package cz.cvut.fel.zavadmak.game.domain;
 
 import cz.cvut.fel.zavadmak.game.utils.Vector;
-import javafx.scene.canvas.GraphicsContext;
 
 public abstract class Camera extends GameObject {
     protected double width, height;
