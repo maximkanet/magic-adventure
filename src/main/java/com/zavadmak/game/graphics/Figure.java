@@ -1,6 +1,4 @@
-package cz.cvut.fel.zavadmak.game.graphics;
-
-import cz.cvut.fel.zavadmak.game.graphics.Material;
+package com.zavadmak.game.graphics;
 
 public class Figure implements Material {
     public enum Type {

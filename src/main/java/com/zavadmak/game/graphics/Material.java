@@ -1,4 +1,4 @@
-package cz.cvut.fel.zavadmak.game.graphics;
+package com.zavadmak.game.graphics;
 
 public interface Material {
     boolean isImage();

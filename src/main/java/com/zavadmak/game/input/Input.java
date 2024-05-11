@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.input;
+package com.zavadmak.game.input;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 
 public class Input {
     private static InputController inputController = new InputController();

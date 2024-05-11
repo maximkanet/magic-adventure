@@ -1,7 +1,7 @@
-package cz.cvut.fel.zavadmak.game.physics;
+package com.zavadmak.game.physics;
 
-import cz.cvut.fel.zavadmak.game.utils.Range;
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Range;
+import com.zavadmak.game.utils.Vector;
 
 import java.util.ArrayList;
 
@@ -34,7 +34,7 @@ public class Collisions {
 
     public static ArrayList<Vector> getVerticesWorldPosition(Vector colliderWorldPos, ArrayList<Vector> vertices) {
         ArrayList<Vector> out = new ArrayList<>();
-        for (Vector v: vertices) {
+        for (Vector v : vertices) {
             out.add(v.plus(colliderWorldPos));
         }
         return out;

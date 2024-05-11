@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.physics;
+package com.zavadmak.game.physics;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 
 import java.util.ArrayList;
 

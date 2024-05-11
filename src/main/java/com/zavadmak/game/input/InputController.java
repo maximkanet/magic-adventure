@@ -1,6 +1,6 @@
-package cz.cvut.fel.zavadmak.game.input;
+package com.zavadmak.game.input;
 
-import cz.cvut.fel.zavadmak.game.utils.Vector;
+import com.zavadmak.game.utils.Vector;
 
 import java.util.ArrayList;
 
@@ -8,6 +8,7 @@ public class InputController {
     private final ArrayList<String> keysDown;
     private final Vector mousePosition = new Vector();
     private final ArrayList<String> mouseButtonsDown;
+
     public InputController() {
         keysDown = new ArrayList<>();
         mouseButtonsDown = new ArrayList<>();
@@ -40,7 +41,7 @@ public class InputController {
     }
 
     public void pressMouseButton(String buttonName) {
-        if(!mouseButtonsDown.contains(buttonName)) {
+        if (!mouseButtonsDown.contains(buttonName)) {
             mouseButtonsDown.add(buttonName);
         }
     }
