@@ -47,6 +47,8 @@ public class MagicAdventure extends Application {
         };
 
         if (world != null) {
+            Player p = world.getPlayer();
+            p.getWorldPos().set(0,0);
             world.getCamera().setWidth(canvas.getWidth());
             world.getCamera().setHeight(canvas.getHeight());
             gameLoop.start();
@@ -56,8 +58,6 @@ public class MagicAdventure extends Application {
         stage.setScene(scene);
         stage.setTitle("Test canvas");
         stage.show();
-
-        System.out.println(Cat.class.getName());
     }
 
     private World getWorld() {
@@ -83,7 +83,7 @@ public class MagicAdventure extends Application {
             inputController.releaseKey(event.getCode().toString());
         });
         scene.addEventHandler(MouseEvent.ANY, (event) -> {
-            inputController.setMousePosition(event.getSceneX(), event.getSceneY());
+            inputController.setSceneMousePosition(event.getSceneX(), event.getSceneY());
         });
 
         scene.addEventHandler(MouseEvent.MOUSE_PRESSED, (event) -> {
