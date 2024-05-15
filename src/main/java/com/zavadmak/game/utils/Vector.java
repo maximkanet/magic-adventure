@@ -4,6 +4,7 @@ public class Vector {
     private double x;
     private double y;
     public final double kEpsilon = 0.00001d;
+    public static Vector zero = new Vector();
 
     public Vector() {
         this(0, 0);
@@ -43,6 +44,10 @@ public class Vector {
     public void multiply(double m) {
         this.x *= m;
         this.y *= m;
+    }
+
+    public Vector inverted() {
+        return new Vector(-x, -y);
     }
 
     public void normalize() {
