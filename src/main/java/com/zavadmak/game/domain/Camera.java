@@ -30,6 +30,11 @@ public abstract class Camera extends GameObject {
         return height;
     }
 
+    public Vector getMouseWorldPos(Vector mouseScenePos) {
+        Vector cameraCenterScenePos = new Vector(width / 2, height / 2);
+        return worldPos.plus(mouseScenePos).minus(cameraCenterScenePos);
+    }
+
     abstract public void move(long deltaTime);
 
     /**
