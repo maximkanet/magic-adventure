@@ -71,6 +71,7 @@ public class WorldLoader {
                                     component.asset.resolution.height
                             );
                             o.getWorldPos().set(pos);
+                            o.setAngle(component.transform.rotation);
                             if(classComponent.hasPublicMethod("applyTexture") && texture != null) {
                                 classComponent.callMethod(o, "applyTexture", texture);
                             }

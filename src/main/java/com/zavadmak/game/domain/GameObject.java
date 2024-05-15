@@ -7,6 +7,7 @@ import javafx.scene.paint.Paint;
 
 public abstract class GameObject {
     protected final Vector worldPos;
+    protected double angle = 0;
 
     public GameObject() {
         worldPos = new Vector();
@@ -14,6 +15,14 @@ public abstract class GameObject {
 
     public Vector getWorldPos() {
         return this.worldPos;
+    }
+
+    public double getAngle() {
+        return angle;
+    }
+
+    public void setAngle(double angle) {
+        this.angle = angle;
     }
 
     /**
