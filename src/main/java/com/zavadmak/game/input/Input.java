@@ -31,8 +31,8 @@ public class Input {
      * Returns the scene mouse position
      * @return Scene mouse position
      */
-    public static Vector mousePosition() {
-        return inputController.getMousePosition();
+    public static Vector sceneMousePosition() {
+        return inputController.getSceneMousePosition();
     }
 
     /**

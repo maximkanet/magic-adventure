@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 public class InputController {
     private final ArrayList<String> keysDown;
-    private final Vector mousePosition = new Vector();
+    private final Vector sceneMousePosition = new Vector();
     private final ArrayList<String> mouseButtonsDown;
 
     public InputController() {
@@ -32,12 +32,12 @@ public class InputController {
         keysDown.remove(key);
     }
 
-    public Vector getMousePosition() {
-        return mousePosition;
+    public Vector getSceneMousePosition() {
+        return sceneMousePosition;
     }
 
-    public void setMousePosition(double sceneX, double sceneY) {
-        mousePosition.set(sceneX, sceneY);
+    public void setSceneMousePosition(double sceneX, double sceneY) {
+        sceneMousePosition.set(sceneX, sceneY);
     }
 
     public void pressMouseButton(String buttonName) {
