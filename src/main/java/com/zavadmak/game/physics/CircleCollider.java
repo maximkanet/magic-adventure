@@ -28,7 +28,7 @@ public class CircleCollider implements Collider {
     @Override
     public void drawCollider(GraphicsContext gc, Vector screenPos) {
         gc.beginPath();
-        gc.strokeOval(screenPos.getX() - radius / 2, screenPos.getY() - radius / 2, radius, radius);
+        gc.strokeOval(screenPos.getX() - radius, screenPos.getY() - radius, radius * 2, radius * 2);
         gc.setStroke(Paint.valueOf("green"));
         gc.stroke();
     }
