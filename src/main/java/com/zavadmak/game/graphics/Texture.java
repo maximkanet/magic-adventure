@@ -9,6 +9,9 @@ public class Texture extends Image implements Material {
     public Texture(String path, double width, double height) {
         super(path, width, height, true, true);
     }
+    public String getPath() {
+        return super.getUrl();
+    }
     @Override
     public boolean isImage() {
         return true;
