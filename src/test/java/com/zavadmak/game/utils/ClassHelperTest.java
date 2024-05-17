@@ -1,6 +1,5 @@
 package com.zavadmak.game.utils;
 
-import com.zavadmak.game.domain.GuineaPig;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
