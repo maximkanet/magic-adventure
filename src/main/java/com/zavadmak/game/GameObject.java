@@ -1,15 +1,15 @@
 package com.zavadmak.game.domain;
 
-import com.zavadmak.game.graphics.Texture;
 import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
 
 public abstract class GameObject {
+    private final String name;
     protected final Vector worldPos;
-    protected double angle = 0;
 
-    public GameObject() {
+    public GameObject(String name) {
+        this.name = name;
         worldPos = new Vector();
     }
 
@@ -17,12 +17,8 @@ public abstract class GameObject {
         return this.worldPos;
     }
 
-    public double getAngle() {
-        return angle;
-    }
-
-    public void setAngle(double angle) {
-        this.angle = angle;
+    public String getName() {
+        return name;
     }
 
     /**
