@@ -9,6 +9,7 @@ import com.zavadmak.game.utils.Vector;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Files;
@@ -39,59 +40,59 @@ public class WorldLoader {
      * @param id The level id
      */
     public static void loadLevel(String id) {
-        loadLevel(id, "scenarios");
+        loadLevel(id, "scenarios", "saves");
     }
 
     /**
      * Load level using level id as level file name (without extension)
      *
-     * @param id     The level id
-     * @param folder The levels folder
+     * @param id             The level id
+     * @param templateFolder The levels folder
      */
-    public static void loadLevel(String id, String folder) {
+    public static void loadLevel(String id, String templateFolder, String saveFolder) {
         if (World.getInstance() == null) {
             LOGGER.severe("WorldLoader: World not initialized");
             return;
         }
-        Path pathToLevel = Path.of(folder + "/" + id + ".json");
-        if (!Files.exists(pathToLevel)) {
+        Path pathToLevelTemplate = Path.of(templateFolder + "/" + id + ".json");
+        Path pathToLevelSave = Path.of(saveFolder + "/" + id + ".json");
+        if (!Files.exists(pathToLevelTemplate)) {
             LOGGER.severe("WorldLoader: Level " + id + " not found");
             return;
         }
+        if (!Files.exists(pathToLevelSave)) {
+            try {
+                Path pathToSave = Files.createFile(pathToLevelSave);
+                Files.writeString(pathToSave, "{}");
+            } catch (IOException e) {
+                LOGGER.warning("WorldLoader: Save " + id + " not created");
+                LOGGER.info("WorldLoader: Loading has been stop");
+                return;
+            }
+        }
         try {
-            byte[] bytes = Files.readAllBytes(pathToLevel);
-            JSONObject jsonLevel = new JSONObject(new String(bytes));
+            byte[] templateBytes = Files.readAllBytes(pathToLevelTemplate);
+            byte[] saveBytes = Files.readAllBytes(pathToLevelSave);
+            JSONObject jsonLevel = new JSONObject(new String(templateBytes));
+            JSONObject jsonSave = new JSONObject(new String(saveBytes));
             // Load template ...
-            JSONObject jsonTemplate = jsonLevel.optJSONObject("template", null);
-            if (jsonTemplate != null) {
-                // Ground layers
-                JSONArray groundComponents = jsonTemplate.optJSONArray("ground", new JSONArray());
-                JSONArray middleComponents = jsonTemplate.optJSONArray("middle", new JSONArray());
-                JSONArray topComponents = jsonTemplate.optJSONArray("top", new JSONArray());
+            JSONObject jsonTemplate = jsonLevel.optJSONObject("template", new JSONObject());
 
-                loadTemplateLayer("ground", groundComponents);
-                loadTemplateLayer("middle", middleComponents);
-                loadTemplateLayer("top", topComponents);
-            }
+            // Template components
+            JSONArray groundComponents = jsonTemplate.optJSONArray("ground", new JSONArray());
+            JSONArray middleComponents = jsonTemplate.optJSONArray("middle", new JSONArray());
+            JSONArray topComponents = jsonTemplate.optJSONArray("top", new JSONArray());
+
+            loadTemplateLayer("ground", groundComponents);
+            loadTemplateLayer("middle", middleComponents);
+            loadTemplateLayer("top", topComponents);
+
             // Load player ...
-            JSONObject jsonPlayer = jsonLevel.optJSONObject("player", null);
-            if (jsonPlayer != null) {
-                Player player = World.getInstance().getPlayer();
-                player.setHealthPoints(jsonPlayer.optDouble("health_points", 10));
-                JSONObject jsonSpawnPoint = jsonPlayer.optJSONObject("spawn_point", null);
-                if (jsonSpawnPoint != null) {
-                    player.getWorldPos().set(
-                            jsonSpawnPoint.optDouble("x", 0),
-                            jsonSpawnPoint.optDouble("y", 0)
-                    );
-                }
-                // Inventory
-                JSONObject jsonInventory = jsonPlayer.optJSONObject("inventory", new JSONObject());
-                Item weapon = getItem(jsonInventory.getString("weapon"));
-                if (weapon != null) {
-                    player.getInventory().setWeapon(weapon);
-                }
-            }
+            JSONObject jsonPlayer = jsonLevel.optJSONObject("player", new JSONObject());
+            JSONObject jsonPlayerSave = jsonSave.optJSONObject("player", new JSONObject());
+
+            loadPlayer(jsonPlayer, jsonPlayerSave);
+
             // Load entities ...
             JSONObject jsonEntities = jsonLevel.optJSONObject("entities", null);
             if (jsonEntities != null) {
@@ -108,29 +109,32 @@ public class WorldLoader {
             }
             // Load enemies ...
             // Load spawners ...
-            JSONArray jsonSpawners = jsonLevel.optJSONArray("spawners", null);
-            if (jsonSpawners != null) {
-                World world = World.getInstance();
-                for (Object obj : jsonSpawners) {
-                    JSONObject jsonSpawner = (JSONObject) obj;
-                    String name = jsonSpawner.optString("name", "");
-                    GameObject o = getGameObject(name);
-                    if (o == null) {
-                        LOGGER.warning("Game object " + name + " not found");
-                        continue;
-                    }
-                    JSONObject jsonPos = jsonSpawner.optJSONObject("position", new JSONObject());
-                    Vector pos = new Vector(
-                            jsonPos.optDouble("x", 0),
-                            jsonPos.optDouble("y", 0)
-                    );
-                    o.getWorldPos().set(pos);
-                    if (o instanceof Spawner) {
-                        ((Spawner) o).setCoolDown(jsonSpawner.optDouble("cool_down", 1));
-                    }
-                    world.addEntity(o);
+            JSONArray jsonSpawners = jsonSave.optJSONArray("spawners",
+                    jsonLevel.optJSONArray("spawners", new JSONArray()));
+            World world = World.getInstance();
+            int countSpawners = 0;
+            for (Object obj : jsonSpawners) {
+                JSONObject jsonSpawner = (JSONObject) obj;
+                String name = jsonSpawner.optString("name", "");
+                GameObject o = getGameObject(name);
+                if (o == null) {
+                    LOGGER.warning("Game object " + name + " not found");
+                    continue;
                 }
+                JSONObject jsonPos = jsonSpawner.optJSONObject("position", new JSONObject());
+                Vector pos = new Vector(
+                        jsonPos.optDouble("x", 0),
+                        jsonPos.optDouble("y", 0)
+                );
+                o.getWorldPos().set(pos);
+                if (o instanceof Spawner) {
+                    ((Spawner) o).setCoolDown(jsonSpawner.optDouble("cool_down", 1));
+                    ((Spawner) o).setHealthPoints(jsonSpawner.optDouble("health_points", 100));
+                    countSpawners += 1;
+                }
+                world.addEntity(o);
             }
+            world.setMaxDestroyedSpawners(countSpawners);
         } catch (IOException e) {
             LOGGER.severe("WorldLoader: cannot read file (" + e.getMessage() + ")");
         } catch (Exception e) {
@@ -138,6 +142,46 @@ public class WorldLoader {
         }
     }
 
+    /**
+     * Load player
+     *
+     * @param jsonPlayer     The json player
+     * @param jsonPlayerSave The json player save
+     */
+    public static void loadPlayer(JSONObject jsonPlayer, JSONObject jsonPlayerSave) {
+        Player player = World.getInstance().getPlayer();
+        // Health points
+        player.setHealthPoints(jsonPlayerSave.optDouble(
+                "health_points", jsonPlayer.optDouble("health_points", 10)));
+
+        // Spawn point
+        JSONObject jsonSpawnPoint = jsonPlayerSave.optJSONObject("spawn_point",
+                jsonPlayer.optJSONObject("spawn_point", new JSONObject()));
+        player.getSpawnPoint().set(
+                jsonSpawnPoint.optDouble("x", 0),
+                jsonSpawnPoint.optDouble("y", 0)
+        );
+        player.getWorldPos().set(
+                jsonSpawnPoint.optDouble("x", 0),
+                jsonSpawnPoint.optDouble("y", 0)
+        );
+        // Inventory
+        JSONObject jsonInventory = jsonPlayerSave.optJSONObject("inventory",
+                jsonPlayer.optJSONObject("inventory", new JSONObject()));
+        if (jsonInventory.has("weapon")) {
+            Item weapon = getItem(jsonInventory.optString("weapon", "magic_stuff"));
+            if (weapon != null) {
+                player.getInventory().setWeapon(weapon);
+            }
+        }
+    }
+
+    /**
+     * Load layer template
+     *
+     * @param layerName      The layer name
+     * @param jsonComponents The template components
+     */
     public static void loadTemplateLayer(String layerName, JSONArray jsonComponents) {
         if (World.getInstance() == null) {
             LOGGER.severe("WorldLoader: World not initialized");
@@ -202,6 +246,12 @@ public class WorldLoader {
         }
     }
 
+    /**
+     * Add game object to world layer
+     *
+     * @param o         The Game object
+     * @param layerName The layer name
+     */
     public static void addGameObjectToWorldLayer(GameObject o, String layerName) {
         World world = World.getInstance();
         if (world == null) {
@@ -224,6 +274,11 @@ public class WorldLoader {
         }
     }
 
+    /**
+     * Gte item by name
+     *
+     * @param name The item name
+     */
     public static Item getItem(String name) {
         Class<?> clazz = registeredItems.get(name);
         if (clazz == null)
@@ -236,6 +291,11 @@ public class WorldLoader {
         }
     }
 
+    /**
+     * Get game object by name
+     *
+     * @param name The game object name
+     */
     public static GameObject getGameObject(String name) {
         Class<?> clazz = registeredObjects.get(name);
         if (clazz == null)
@@ -248,6 +308,11 @@ public class WorldLoader {
         }
     }
 
+    /**
+     * Checks game object in registry
+     *
+     * @param name The game object name
+     */
     public static boolean hasGameObject(String name) {
         return registeredObjects.containsKey(name);
     }
