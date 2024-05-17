@@ -1,7 +1,7 @@
 package com.zavadmak.game.views;
 
 import com.zavadmak.game.utils.ViewsDispatcher;
-import com.zavadmak.game.utils.scenario.Scenarios;
+import com.zavadmak.game.world.WorldMeta;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -52,7 +52,10 @@ public class MainMenuView extends BorderPane implements View {
         showMainMenu();
     }
 
-    private void showMainMenu() {
+    /**
+     * Show main menu
+     */
+    public void showMainMenu() {
         ImageView logo = new ImageView("assets/logo.png");
 
         logo.setPreserveRatio(true);
@@ -146,13 +149,16 @@ public class MainMenuView extends BorderPane implements View {
         return getHeader(t, 32);
     }
 
-    private void showScenarios() {
+    /**
+     * Show all available scenarios
+     */
+    public void showScenarios() {
 //        ArrayList<Scenarios.Meta> metas = Scenarios.getAllScenariosMeta("scenarios");
-        ArrayList<Scenarios.Meta> metas = new ArrayList<>();
-        metas.add(new Scenarios.Meta("village", "Village"));
-        metas.add(new Scenarios.Meta("forest", "Forest"));
+        ArrayList<WorldMeta> metas = new ArrayList<>();
+        metas.add(new WorldMeta("village", "Village"));
+        metas.add(new WorldMeta("forest", "Forest"));
         HBox scenarios = new HBox(15);
-        for (Scenarios.Meta meta : metas) {
+        for (WorldMeta meta : metas) {
             scenarios.getChildren().add(new LevelItem(meta.name, meta.icon, meta.id));
         }
         scenarios.setAlignment(Pos.CENTER);
