@@ -25,6 +25,11 @@ public abstract class Entity extends GameObject {
     protected boolean dead = false;
 
     /**
+     * The entity dead at
+     */
+    protected long deadAt = 0;
+
+    /**
      * The entity speed
      */
     protected double speed = 1;
@@ -64,6 +69,10 @@ public abstract class Entity extends GameObject {
 
     public void setHealthPoints(double health_points) {
         this.healthPoints = health_points;
+    }
+
+    public long getDeadAt() {
+        return deadAt;
     }
 
     abstract public void move();
