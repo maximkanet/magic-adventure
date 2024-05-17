@@ -1,6 +1,7 @@
 package com.zavadmak.game.views;
 
 import com.zavadmak.game.utils.ViewsDispatcher;
+import com.zavadmak.game.world.WorldLoader;
 import com.zavadmak.game.world.WorldMeta;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -153,10 +154,7 @@ public class MainMenuView extends BorderPane implements View {
      * Show all available scenarios
      */
     public void showScenarios() {
-//        ArrayList<Scenarios.Meta> metas = Scenarios.getAllScenariosMeta("scenarios");
-        ArrayList<WorldMeta> metas = new ArrayList<>();
-        metas.add(new WorldMeta("village", "Village"));
-        metas.add(new WorldMeta("forest", "Forest"));
+        ArrayList<WorldMeta> metas = WorldLoader.loadLevelNames("scenarios");
         HBox scenarios = new HBox(15);
         for (WorldMeta meta : metas) {
             scenarios.getChildren().add(new LevelItem(meta.name, meta.icon, meta.id));

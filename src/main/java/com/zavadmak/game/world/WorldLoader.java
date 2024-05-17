@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.logging.Logger;
 
@@ -32,6 +33,37 @@ public class WorldLoader {
 
     public static void registerObject(String name, Object gameObject) {
         registeredObjects.put(name, gameObject.getClass());
+    }
+
+    /**
+     * Load level names
+     *
+     * @param folder The scenario names
+     */
+    public static ArrayList<WorldMeta> loadLevelNames(String folder) {
+        File scenarioFolder = new File(folder);
+        ArrayList<WorldMeta> metas = new ArrayList<>();
+        if (scenarioFolder.exists()) {
+            File[] scenarios = scenarioFolder.listFiles();
+            if (scenarios != null) {
+                for (File file : scenarios) {
+                    if (file.getName().endsWith(".json")) {
+                        try {
+                            byte[] bytes = Files.readAllBytes(Path.of(file.getPath()));
+                            JSONObject jsonLevel = new JSONObject(new String(bytes));
+                            WorldMeta meta = new WorldMeta();
+                            meta.id = jsonLevel.optString("id", "");
+                            meta.name = jsonLevel.optString("name", "");
+                            meta.icon = jsonLevel.optString("icon", "");
+                            metas.add(meta);
+                        } catch (IOException e) {
+                            LOGGER.warning("WorldLoader: Cannot read world meta (" + e.getMessage() + ")");
+                        }
+                    }
+                }
+            }
+        }
+        return metas;
     }
 
     /**
