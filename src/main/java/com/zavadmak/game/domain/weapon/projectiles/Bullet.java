@@ -1,44 +1,41 @@
-package com.zavadmak.game.domain;
+package com.zavadmak.game.domain.weapon.projectiles;
 
+import com.zavadmak.game.Entity;
 import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 
-public class Bullet extends Entity {
+public abstract class Bullet extends Entity {
+    protected String sourceName;
+    protected double damage;
+    protected long willDeadAt;
 
-    private final double damage;
-    private final long willDeathAt;
-    private boolean dead = false;
-    private double speed = 1;
-
-    /**
-     * Create new instance of bullet
-     *
-     * @param damage    The damage
-     * @param lifeTime  The health time in seconds
-     * @param spawnedAt The birth time in nanoseconds
-     */
-    public Bullet(double damage, double lifeTime, long spawnedAt) {
-        super();
-        this.damage = damage;
-        this.willDeathAt = spawnedAt + (long) (lifeTime * 1_000_000_000D);
+    protected Bullet(String name) {
+        super(name);
     }
 
-    public void setSpeed(double speed) {
-        this.speed = speed;
+    protected Bullet(String name, String source, double damage, double lifeTime, long spawnedAt) {
+        super(name);
+        this.sourceName = source;
+        this.damage = damage;
+        this.willDeadAt = spawnedAt + (long) (lifeTime * 1_000_000_000D);
+    }
+
+    public static Bullet createBullet(String sourceName, double damage, double lifeTime, long spawnedAt) {
+        return new Bullet("bullet", sourceName, damage, lifeTime, spawnedAt){};
+    }
+
+    public String getSourceName() {
+        return sourceName;
     }
 
     public double getDamage() {
         return damage;
     }
 
-    public boolean isDead() {
-        return dead;
-    }
-
     @Override
     public void move() {
-        worldPos.add(Vector.multiply(velocity, speed));
-        collider.setNormal(velocity);
+        worldPos.add(Vector.multiply(direction, speed));
+        collider.setNormal(direction);
         collider.getWorldPos().set(worldPos);
     }
 
@@ -46,7 +43,7 @@ public class Bullet extends Entity {
     public void update(long now) {
         if (dead)
             return;
-        if (willDeathAt > now)
+        if (willDeadAt > now)
             move();
         else
             dead = true;

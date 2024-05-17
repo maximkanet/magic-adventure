@@ -1,4 +1,4 @@
-package com.zavadmak.game.domain;
+package com.zavadmak.game;
 
 import com.zavadmak.game.physics.BoxCollider;
 import com.zavadmak.game.utils.Vector;

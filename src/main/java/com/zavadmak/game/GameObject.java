@@ -1,4 +1,4 @@
-package com.zavadmak.game.domain;
+package com.zavadmak.game;
 
 import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;

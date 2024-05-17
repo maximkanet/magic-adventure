@@ -1,5 +1,7 @@
 package com.zavadmak.game.domain;
 
+import com.zavadmak.game.Camera;
+import com.zavadmak.game.GameObject;
 import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 
@@ -21,7 +23,7 @@ public class FollowCamera extends Camera {
     /**
      * Max speed of the camera
      */
-    private double maxSpeed = 1;
+    private double maxSpeed = 100;
 
     public FollowCamera() {
         this(null);
@@ -29,6 +31,7 @@ public class FollowCamera extends Camera {
 
 
     public FollowCamera(GameObject trackedObject) {
+        super("follow_camera");
         this.trackedObject = trackedObject;
     }
 
@@ -60,7 +63,6 @@ public class FollowCamera extends Camera {
         Vector source = this.worldPos;
         Vector target = trackedObject.getWorldPos();
         double smoothTime = speed * deltaTime;
-        double maxSpeed = 100000;
         Vector velocity = new Vector(0, 0);
 
         // change camera position
