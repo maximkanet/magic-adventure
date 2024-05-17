@@ -37,6 +37,13 @@ public class Spawner extends Enemy {
         this.coolDown = (long) ((double) 1_000_000_000L * coolDown);
     }
 
+    /**
+     * Get cool down in seconds
+     */
+    public double getCoolDown() {
+        return (double) (coolDown / 1_000_000_000L);
+    }
+
     public int getNumberOfSpawnedObjects() {
         return spawnedObjects;
     }
@@ -78,7 +85,7 @@ public class Spawner extends Enemy {
 
     @Override
     public void damage(long now, double points) {
-        if (now - lastDamageAt > 1_000_000_000L / 0.5) {
+        if (now - lastDamageAt > 1_000_000_000L * 0.2) {
             System.out.println("Damaged: " + points);
             lastDamageAt = now;
             healthPoints -= points;
