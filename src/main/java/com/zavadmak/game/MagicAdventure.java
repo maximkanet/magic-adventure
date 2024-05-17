@@ -41,7 +41,7 @@ public class MagicAdventure extends Application {
 
         stage.setScene(scene);
         stage.setResizable(false);
-        stage.setTitle("Test canvas");
+        stage.setTitle("Magic adventure");
         stage.show();
     }
 
@@ -69,7 +69,7 @@ public class MagicAdventure extends Application {
     @Override
     public void stop() throws Exception {
         super.stop();
-        System.out.println("Stop app");
+        LOGGER.info("Stop app");
     }
 
     public static void main(String[] args) {
