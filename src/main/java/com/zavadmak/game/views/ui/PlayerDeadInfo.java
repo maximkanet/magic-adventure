@@ -1,6 +1,7 @@
 package com.zavadmak.game.views.ui;
 
 import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Paint;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -15,6 +16,7 @@ public class PlayerDeadInfo extends BorderPane {
         text = new Text();
         text.setFont(Font.font("Calibri", FontWeight.BOLD, 32));
         this.setCenter(text);
+        text.setFill(Paint.valueOf("white"));
     }
 
     public boolean isShown() {

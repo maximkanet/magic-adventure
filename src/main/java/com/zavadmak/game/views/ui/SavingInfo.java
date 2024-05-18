@@ -1,5 +1,6 @@
 package com.zavadmak.game.views.ui;
 
+import javafx.scene.paint.Paint;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
@@ -10,6 +11,7 @@ public class SavingInfo extends Text {
 
     public SavingInfo() {
         this.setFont(Font.font("Calibri", FontWeight.BOLD, 24));
+        setFill(Paint.valueOf("white"));
     }
 
     /**
