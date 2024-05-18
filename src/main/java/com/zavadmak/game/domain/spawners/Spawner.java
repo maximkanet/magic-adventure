@@ -9,6 +9,8 @@ import com.zavadmak.game.world.World;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
 
+import java.util.Random;
+
 public class Spawner extends Enemy {
     private int spawnedObjects = 0;
     private long coolDown = 1_000_000_000L;
@@ -20,7 +22,7 @@ public class Spawner extends Enemy {
         super("spawner");
         collider.setWidth(32);
         collider.setHeight(32);
-        texture = new Texture("assets/default-texture.png", 32, 32);
+        texture = new Texture("assets/enemy/spawner/spawner.png", 32, 32);
         healthPoints = 100;
     }
 
@@ -56,8 +58,13 @@ public class Spawner extends Enemy {
         if (now - lastSpawnAt > coolDown) {
             lastSpawnAt = now;
             // spawn
-            Skeleton enemy = new Skeleton();
-            enemy.getWorldPos().set(worldPos);
+            Skeleton enemy = new Skeleton(this);
+            Random r = new Random();
+            enemy.getWorldPos().set(worldPos.plus(
+                    new Vector(
+                            r.nextDouble() * 100 - 5,
+                            r.nextDouble() * 100 - 5))
+            );
             World.getInstance().addEntity(enemy);
             spawnedObjects++;
         }

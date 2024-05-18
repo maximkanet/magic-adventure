@@ -1,9 +1,13 @@
 package com.zavadmak.game.domain.enemy;
 
 import com.zavadmak.game.Debug;
+import com.zavadmak.game.domain.Player;
+import com.zavadmak.game.domain.spawners.Spawner;
+import com.zavadmak.game.domain.weapon.projectiles.Arrow;
 import com.zavadmak.game.graphics.Texture;
 import com.zavadmak.game.utils.Matrix;
 import com.zavadmak.game.utils.Vector;
+import com.zavadmak.game.world.World;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
 import javafx.scene.transform.Affine;
@@ -13,8 +17,14 @@ import java.util.Random;
 public class Skeleton extends Enemy {
     private static final Random random = new Random();
     private final Texture texture;
+    private final long fireCoolDown = (long) (1.5 * 1_000_000_000L);
+
     public Skeleton() {
-        super("skeleton");
+        this(null);
+    }
+
+    public Skeleton(Spawner spawnerRef) {
+        super("skeleton", spawnerRef);
         texture = new Texture("assets/enemy/skeleton/skeleton2.png", 64, 64);
         collider.setWidth(texture.getWidth());
         collider.setHeight(texture.getHeight());
@@ -40,7 +50,7 @@ public class Skeleton extends Enemy {
         double[] v = Matrix.coordinates(new double[][]{
                 new double[]{collider.getNormal().getX(), -collider.getNormal().getY()},
                 new double[]{collider.getNormal().getY(), collider.getNormal().getX()}
-        }, new double[] {direction.getX(), direction.getY()});
+        }, new double[]{direction.getX(), direction.getY()});
         worldPos.add(Vector.multiply(new Vector(v[0], v[1]), speed));
         collider.getWorldPos().set(worldPos);
     }
@@ -48,23 +58,45 @@ public class Skeleton extends Enemy {
     private long lastMoveAt = 0;
     private long nextDirectionDelay = 1;
 
+    private long lastFireAt = 0;
+
     @Override
     public void update(long now) {
         if (dead) {
             return;
         }
 
-        if (now - lastMoveAt > nextDirectionDelay) {
-            double x = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
-            double y = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
-            setDirection(new Vector(x, y).normalized());
-            setSpeed(random.nextDouble());
-            collider.setNormal(new Vector(x, y));
-            lastMoveAt = now;
-            nextDirectionDelay = random.nextInt();
-        }
+//        if (now - lastMoveAt > nextDirectionDelay) {
+//            double x = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
+//            double y = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
+//            setDirection(new Vector(x, y).normalized());
+//            setSpeed(random.nextDouble());
+//            collider.setNormal(new Vector(x, y));
+//            lastMoveAt = now;
+//            nextDirectionDelay = random.nextInt();
+//        }
+
+        handlePlayer(now);
 
         move();
+    }
+
+    private void handlePlayer(long now) {
+        Player player = World.getInstance().getPlayer();
+        if (!player.isDead() && Vector.distance(player.getWorldPos(), this.worldPos) < 300) {
+            if (now - lastFireAt > fireCoolDown) {
+                lastFireAt = now;
+                Vector playerDirection = player.getWorldPos().minus(worldPos).normalized();
+                collider.setNormal(playerDirection);
+
+                Arrow arrow = new Arrow("enemy", 3, 2, now);
+                arrow.getWorldPos().set(this.worldPos);
+                arrow.setDirection(playerDirection);
+                arrow.setSpeed(2);
+
+                World.getInstance().addEntity(arrow);
+            }
+        }
     }
 
     @Override
@@ -87,7 +119,7 @@ public class Skeleton extends Enemy {
         gc.restore();
 
 
-        if(Debug.isDebug) {
+        if (Debug.isDebug) {
             drawAxis(gc, screenPos);
             collider.drawCollider(gc, screenPos);
         }
