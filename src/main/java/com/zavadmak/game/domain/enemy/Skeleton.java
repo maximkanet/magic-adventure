@@ -28,7 +28,8 @@ public class Skeleton extends Enemy {
 
     public Skeleton(Spawner spawnerRef) {
         super("skeleton", spawnerRef);
-        texture = new Texture("assets/enemy/skeleton/skeleton2.png", 64, 64);
+        String pathToTexture = "assets/enemy/skeleton/skeleton" + (random.nextInt(3) + 1) + ".png";
+        texture = new Texture(pathToTexture, 64, 64);
         collider.setWidth(texture.getWidth());
         collider.setHeight(texture.getHeight());
         worldPos.set(100, 0);
