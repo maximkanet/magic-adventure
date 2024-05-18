@@ -230,6 +230,7 @@ public class WorldLoader {
             }
             String type = jsonComponent.getString("type");
             if (type.equals("grid") && jsonComponent.has("grid")) {
+                JSONObject jsonPosition = jsonComponent.optJSONObject("position", new JSONObject());
                 JSONObject jsonGrid = jsonComponent.getJSONObject("grid");
                 int count_x = jsonGrid.getInt("count_x");
                 int count_y = jsonGrid.getInt("count_y");
@@ -245,6 +246,10 @@ public class WorldLoader {
                         gap_y = gap.getInt("y");
                     }
                 }
+                Vector worldPos = new Vector(
+                        jsonPosition.optDouble("x",0),
+                        jsonPosition.optDouble("y",0)
+                );
                 for (int j = 0; j < count_y; j++) {
                     for (int i = 0; i < count_x; i++) {
                         GameObject o = getGameObject(name);
@@ -252,7 +257,7 @@ public class WorldLoader {
                             LOGGER.warning("Game object " + name + " not found");
                             break;
                         }
-                        o.getWorldPos().set(i * gap_x, j * gap_y);
+                        o.getWorldPos().set(new Vector(i * gap_x, j * gap_y).plus(worldPos));
                         // Add created game object to world layer
                         addGameObjectToWorldLayer(o, layerName);
                         LOGGER.finest("Game object " + o.getName() + " was added");
