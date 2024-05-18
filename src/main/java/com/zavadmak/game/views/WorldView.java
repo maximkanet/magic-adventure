@@ -141,6 +141,7 @@ public class WorldView extends StackPane implements View {
                 ViewsDispatcher dispatcher = ViewsDispatcher.getInstance();
                 dispatcher.setNext(new WinView(world.getDestroyedSpawners()));
                 dispatcher.show();
+                World.uninitialize();
                 this.stop();
                 return;
             }

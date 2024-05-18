@@ -70,6 +70,10 @@ public class World {
         instance = new World(camera, player);
     }
 
+    public static void uninitialize() {
+        instance = null;
+    }
+
     public static World getInstance() {
         return instance;
     }
