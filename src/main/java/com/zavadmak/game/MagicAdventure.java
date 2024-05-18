@@ -18,10 +18,27 @@ import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.logging.Logger;
 
 public class MagicAdventure extends Application {
     private static final Logger LOGGER = Logger.getLogger(MagicAdventure.class.getName());
+
+    public static final String SAVES_FOLDER = "saves";
+    public static final String SCENARIOS_FOLDER = "scenarios";
+
+    @Override
+    public void init() throws Exception {
+        Path savePath = Path.of(SAVES_FOLDER);
+        Path scenariosPath = Path.of(SCENARIOS_FOLDER);
+        if(!Files.exists(savePath)) {
+            Files.createDirectory(savePath);
+        }
+        if (!Files.exists(scenariosPath)) {
+            Files.createDirectory(scenariosPath);
+        }
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
