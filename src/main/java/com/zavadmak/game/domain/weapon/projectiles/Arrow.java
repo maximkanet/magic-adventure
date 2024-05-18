@@ -8,11 +8,15 @@ import javafx.scene.transform.Affine;
 
 public class Arrow extends Bullet {
     private final Texture texture;
+
+    /**
+     * @param lifetime The lifetime in seconds
+     */
     public Arrow(String source, double damage, double lifetime, long spawnedAt) {
         super("arrow", source, damage, lifetime, spawnedAt);
         texture = new Texture("assets/enemy/skeleton/skeleton_arrow.png", 64, 64);
         collider.setWidth(texture.getWidth() - texture.getWidth()/ 6);
-        collider.setWidth(texture.getWidth() / 6);
+        collider.setHeight(texture.getHeight() / 6);
     }
 
     public void setSpawnPoint(Vector worldPos) {
