@@ -2,6 +2,7 @@ package com.zavadmak.game.domain.enemy;
 
 import com.zavadmak.game.Debug;
 import com.zavadmak.game.graphics.Texture;
+import com.zavadmak.game.utils.Matrix;
 import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Paint;
@@ -36,7 +37,11 @@ public class Skeleton extends Enemy {
 
     @Override
     public void move() {
-        worldPos.add(Vector.multiply(direction, speed));
+        double[] v = Matrix.coordinates(new double[][]{
+                new double[]{collider.getNormal().getX(), -collider.getNormal().getY()},
+                new double[]{collider.getNormal().getY(), collider.getNormal().getX()}
+        }, new double[] {direction.getX(), direction.getY()});
+        worldPos.add(Vector.multiply(new Vector(v[0], v[1]), speed));
         collider.getWorldPos().set(worldPos);
     }
 
@@ -54,6 +59,7 @@ public class Skeleton extends Enemy {
             double y = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
             setDirection(new Vector(x, y).normalized());
             setSpeed(random.nextDouble());
+            collider.setNormal(new Vector(x, y));
             lastMoveAt = now;
             nextDirectionDelay = random.nextInt();
         }
