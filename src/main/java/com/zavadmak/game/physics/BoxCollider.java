@@ -1,10 +1,12 @@
 package com.zavadmak.game.physics;
 
 import com.zavadmak.game.utils.Vector;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Paint;
 
 import java.util.ArrayList;
 
-public class BoxCollider implements Collider {
+public class BoxCollider extends PolygonCollider {
     private double width, height;
 
     private final Vector normal = new Vector(0, 1);
@@ -45,6 +47,23 @@ public class BoxCollider implements Collider {
 
     public Vector getWorldPos() {
         return worldPos;
+    }
+
+    @Override
+    public void drawCollider(GraphicsContext gc, Vector screenPos) {
+        ArrayList<Vector> vertices = getTransformedVertices();
+        // Render
+        gc.save();
+        gc.beginPath();
+        gc.moveTo(screenPos.getX() + vertices.get(0).getX(), screenPos.getY() + vertices.get(0).getY());
+        for (int i = 1; i < 4; i++) {
+            gc.lineTo(screenPos.getX() + vertices.get(i).getX(), screenPos.getY() + vertices.get(i).getY());
+            gc.moveTo(screenPos.getX() + vertices.get(i).getX(), screenPos.getY() + vertices.get(i).getY());
+        }
+        gc.lineTo(screenPos.getX() + vertices.get(0).getX(), screenPos.getY() + vertices.get(0).getY());
+        gc.setStroke(Paint.valueOf("green"));
+        gc.stroke();
+        gc.restore();
     }
 
     /**

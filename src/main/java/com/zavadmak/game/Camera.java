@@ -1,17 +1,22 @@
-package com.zavadmak.game.domain;
+package com.zavadmak.game;
 
 import com.zavadmak.game.utils.Vector;
 
 public abstract class Camera extends GameObject {
     protected double width, height;
 
-    public Camera(double width, double height) {
-        this.width = width;
-        this.height = height;
+    public Camera(String name) {
+        this(name,0, 0);
     }
 
-    public Camera() {
-        this(0, 0);
+    public Camera(double width, double height) {
+        this("camera", width, height);
+    }
+
+    public Camera(String name, double width, double height) {
+        super(name);
+        this.width = width;
+        this.height = height;
     }
 
     public void setWidth(double width) {
@@ -28,6 +33,11 @@ public abstract class Camera extends GameObject {
 
     public double getHeight() {
         return height;
+    }
+
+    public Vector getMouseWorldPos(Vector mouseScenePos) {
+        Vector cameraCenterScenePos = new Vector(width / 2, height / 2);
+        return worldPos.plus(mouseScenePos).minus(cameraCenterScenePos);
     }
 
     abstract public void move(long deltaTime);
