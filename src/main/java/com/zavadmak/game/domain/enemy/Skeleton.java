@@ -1,10 +1,13 @@
 package com.zavadmak.game.domain.enemy;
 
 import com.zavadmak.game.Debug;
+import com.zavadmak.game.GameObject;
 import com.zavadmak.game.domain.Player;
+import com.zavadmak.game.domain.environment.Wall;
 import com.zavadmak.game.domain.spawners.Spawner;
 import com.zavadmak.game.domain.weapon.projectiles.Arrow;
 import com.zavadmak.game.graphics.Texture;
+import com.zavadmak.game.physics.Collisions;
 import com.zavadmak.game.utils.Matrix;
 import com.zavadmak.game.utils.Vector;
 import com.zavadmak.game.world.World;
@@ -66,35 +69,52 @@ public class Skeleton extends Enemy {
             return;
         }
 
-//        if (now - lastMoveAt > nextDirectionDelay) {
-//            double x = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
-//            double y = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
-//            setDirection(new Vector(x, y).normalized());
-//            setSpeed(random.nextDouble());
-//            collider.setNormal(new Vector(x, y));
-//            lastMoveAt = now;
-//            nextDirectionDelay = random.nextInt();
-//        }
+        if (now - lastMoveAt > nextDirectionDelay) {
+            double x = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
+            double y = random.nextDouble() * (random.nextBoolean() ? -1 : 1);
+            setDirection(new Vector(x, y).normalized());
+            setSpeed(random.nextDouble());
+            collider.setNormal(new Vector(x, y));
+            lastMoveAt = now;
+            nextDirectionDelay = random.nextInt();
+        }
 
         handlePlayer(now);
-
+        handleWallCollision(now);
         move();
     }
 
     private void handlePlayer(long now) {
         Player player = World.getInstance().getPlayer();
         if (!player.isDead() && Vector.distance(player.getWorldPos(), this.worldPos) < 300) {
+            Vector playerDirection = player.getWorldPos().minus(worldPos).normalized();
+            collider.setNormal(playerDirection);
+
             if (now - lastFireAt > fireCoolDown) {
                 lastFireAt = now;
-                Vector playerDirection = player.getWorldPos().minus(worldPos).normalized();
-                collider.setNormal(playerDirection);
 
-                Arrow arrow = new Arrow("enemy", 3, 2, now);
+                double damage = random.nextInt(7) + 3;
+                double lifetime = random.nextDouble() * 3 + 1;
+
+                Arrow arrow = new Arrow("enemy", damage, lifetime, now);
                 arrow.getWorldPos().set(this.worldPos);
                 arrow.setDirection(playerDirection);
                 arrow.setSpeed(2);
 
                 World.getInstance().addEntity(arrow);
+            }
+        }
+    }
+
+    private void handleWallCollision(long now) {
+        for (GameObject obj : World.getInstance().getMiddleLayer()) {
+            if (obj instanceof Wall) {
+                Wall wall = (Wall) obj;
+                Collisions.CollisionInfo collisionInfo = Collisions.intersectPolygons(wall.getCollider(), this.collider);
+                if (collisionInfo.isIntersect) {
+                    collisionInfo.normal.multiply(collisionInfo.depth);
+                    worldPos.add(collisionInfo.normal);
+                }
             }
         }
     }
