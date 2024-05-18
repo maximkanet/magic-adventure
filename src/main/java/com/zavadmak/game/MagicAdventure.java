@@ -1,6 +1,7 @@
 package com.zavadmak.game;
 
 import com.zavadmak.game.domain.environment.Cat;
+import com.zavadmak.game.domain.environment.Shop;
 import com.zavadmak.game.domain.environment.Wall;
 import com.zavadmak.game.domain.ground.Grass;
 import com.zavadmak.game.domain.spawners.Spawner;
@@ -30,6 +31,7 @@ public class MagicAdventure extends Application {
         WorldLoader.registerObject("cat", new Cat());
         WorldLoader.registerObject("wall", new Wall());
         WorldLoader.registerObject("spawner", new Spawner());
+        WorldLoader.registerObject("shop", new Shop());
 
         Scene scene = new Scene(new Group(), 1200, 700);
 

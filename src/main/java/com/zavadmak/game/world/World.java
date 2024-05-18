@@ -18,11 +18,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
+import java.util.logging.Logger;
 
 /**
  * The singleton world
  */
 public class World {
+    private static final Logger LOGGER = Logger.getLogger(World.class.getName());
     // camera
     private final Camera camera;
     // player
@@ -102,6 +104,7 @@ public class World {
 
     public void addEntity(GameObject o) {
         entities.add(o);
+        LOGGER.info("Entity " + o.getName() + " was spawned");
     }
 
     private long lastUpdate = System.nanoTime();
@@ -114,8 +117,6 @@ public class World {
     public void update(long now) {
         long deltaTime = now - lastUpdate;
         lastUpdate = now;
-        player.update(now);
-        camera.update(now);
 
         int iE = 0;
         while (iE < entities.size()) {
@@ -142,12 +143,30 @@ public class World {
             layer.update(now);
         }
 
+        int iTE = 0;
+        while (iTE < topEvents.size()) {
+            topEvents.get(iTE).update(now);
+            iTE++;
+        }
+
+        for (GameObject layer : topLayer) {
+            layer.update(now);
+        }
+
         handleCollisions(now);
 
         cleanup();
+
+        player.update(now);
+        camera.update(now);
     }
 
     private void handleCollisions(long now) {
+        handleCollisionsEntityEntity(now);
+        handleCollisionsGroundEventEntity(now);
+    }
+
+    private void handleCollisionsEntityEntity(long now) {
         for (GameObject obj : entities) {
             if (obj instanceof Bullet) {
                 Bullet b = (Bullet) obj;
@@ -162,16 +181,23 @@ public class World {
                             enemy.damage(now, b.getDamage());
                         }
                     }
+                } else if (b.getSourceName().equals("enemy")) {
+                    Collisions.CollisionInfo info = Collisions.intersectPolygons(b.getCollider(), player.getCollider());
+                    if (info.isIntersect) {
+                        player.damage(now, b.getDamage());
+                    }
                 }
-            }
-            if (obj instanceof Spawner) {
-                Collisions.CollisionInfo info = Collisions.intersectPolygons(player.getCollider(), ((Spawner) obj).getCollider());
+            } else if (obj instanceof Spawner) {
+                Spawner s = (Spawner) obj;
+                Collisions.CollisionInfo info = Collisions.intersectPolygons(player.getCollider(), s.getCollider());
                 if (info.isIntersect) {
-                    player.damage(now, ((Spawner) obj).getDamage());
+                    player.damage(now, s.getDamage());
                 }
             }
         }
+    }
 
+    private void handleCollisionsGroundEventEntity(long now) {
         for (GameObject e : groundEvents) {
             for (GameObject ent : entities) {
                 if (ent instanceof Enemy) {
@@ -179,17 +205,6 @@ public class World {
                     if (infoPolyCircle.isIntersect) {
                         ((Enemy) ent).damage(now, ((GroundDamageCircle) e).getDamage());
                     }
-                }
-            }
-        }
-
-        for (GameObject obj : middleLayer) {
-            if (obj instanceof Wall) {
-                Wall wall = (Wall) obj;
-                Collisions.CollisionInfo collisionInfo = Collisions.intersectPolygons(wall.getCollider(), player.getCollider());
-                if (collisionInfo.isIntersect) {
-                    collisionInfo.normal.multiply(collisionInfo.depth);
-                    player.getWorldPos().add(collisionInfo.normal);
                 }
             }
         }
@@ -209,9 +224,8 @@ public class World {
                 if (entities.get(current) instanceof Spawner) {
                     destroyedSpawners += 1;
                 }
+                LOGGER.info("World: entity " + entities.get(current).getName() + " was removed");
                 entities.remove(entities.get(current));
-
-                System.out.println("Entity removed");
             }
             current++;
         }
@@ -228,6 +242,7 @@ public class World {
             if (current > events.size() - 1)
                 break;
             if (((Event) events.get(current)).isCompleted()) {
+                LOGGER.info("Event " + events.get(current).getName() + " was removed");
                 events.remove(events.get(current));
             }
             current++;
@@ -255,6 +270,8 @@ public class World {
         renderGameObjects(gc, entities);
         Vector screenPos = camera.getProjection(player);
         player.draw(gc, screenPos);
+        renderGameObjects(gc, topEvents);
+        renderGameObjects(gc, topLayer);
 
     }
 

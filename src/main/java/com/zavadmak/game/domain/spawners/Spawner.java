@@ -86,7 +86,6 @@ public class Spawner extends Enemy {
     @Override
     public void damage(long now, double points) {
         if (now - lastDamageAt > 1_000_000_000L * 0.2) {
-            System.out.println("Damaged: " + points);
             lastDamageAt = now;
             healthPoints -= points;
             if (healthPoints <= 0) {

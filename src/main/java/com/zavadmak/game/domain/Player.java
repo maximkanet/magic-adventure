@@ -2,6 +2,8 @@ package com.zavadmak.game.domain;
 
 import com.zavadmak.game.Debug;
 import com.zavadmak.game.Entity;
+import com.zavadmak.game.GameObject;
+import com.zavadmak.game.domain.environment.Wall;
 import com.zavadmak.game.domain.events.GroundDamageCircle;
 import com.zavadmak.game.domain.inventory.PlayerInventory;
 import com.zavadmak.game.domain.weapon.MagicStuff;
@@ -9,13 +11,17 @@ import com.zavadmak.game.domain.weapon.projectiles.MagicRay;
 import com.zavadmak.game.graphics.ItemIcon;
 import com.zavadmak.game.graphics.Texture;
 import com.zavadmak.game.input.Input;
+import com.zavadmak.game.physics.Collisions;
 import com.zavadmak.game.utils.Vector;
 import com.zavadmak.game.world.World;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.transform.Affine;
 
+import java.util.logging.Logger;
+
 public final class Player extends Entity {
+    private static final Logger LOGGER = Logger.getLogger(Player.class.getName());
     private final PlayerInventory inventory = new PlayerInventory();
     private Texture texture;
     private Texture coffin;
@@ -82,6 +88,7 @@ public final class Player extends Entity {
             worldPos.set(spawnPoint);
             collider.getWorldPos().set(worldPos);
             dead = false;
+            LOGGER.info("Player respawned with " + healthPoints + " hp");
             return;
         }
 
@@ -132,12 +139,26 @@ public final class Player extends Entity {
                 ray.setSpeed(2);
                 ray.setDirection(mouseWorldPos.minus(worldPos).normalized());
                 World.getInstance().addEntity(ray);
-                System.out.println("Ray spawned");
             }
         }
 
         // Calculate mouse normal
         this.setColliderNormal(World.getInstance().getCamera().getMouseWorldPos(Input.sceneMousePosition()));
+
+        handleCollision(now);
+    }
+
+    private void handleCollision(long now) {
+        for (GameObject obj : World.getInstance().getMiddleLayer()) {
+            if (obj instanceof Wall) {
+                Wall wall = (Wall) obj;
+                Collisions.CollisionInfo collisionInfo = Collisions.intersectPolygons(wall.getCollider(), this.collider);
+                if (collisionInfo.isIntersect) {
+                    collisionInfo.normal.multiply(collisionInfo.depth);
+                    worldPos.add(collisionInfo.normal);
+                }
+            }
+        }
     }
 
     /**
@@ -195,6 +216,7 @@ public final class Player extends Entity {
                 healthPoints = 0;
                 deadAt = now;
                 dead = true;
+                LOGGER.info("Player dead in { x: " + worldPos.getX() + ", y: " + worldPos.getY() + " }");
             }
         }
     }
