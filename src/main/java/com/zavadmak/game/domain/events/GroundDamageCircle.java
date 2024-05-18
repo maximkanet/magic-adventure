@@ -6,6 +6,7 @@ import com.zavadmak.game.utils.Vector;
 import javafx.scene.canvas.GraphicsContext;
 
 import java.util.ArrayList;
+import java.util.Random;
 
 public class GroundDamageCircle extends GroundEvent {
     private final double maxRadius;
@@ -14,7 +15,7 @@ public class GroundDamageCircle extends GroundEvent {
     private double radius = 0;
     private double timelinePos = 0.0;
     private CircleCollider collider;
-    private final double damage = 10;
+    private final double damage = new Random().nextInt(25) + 15;
 
     public GroundDamageCircle(Vector spawnPosition, double maxRadius, double speed) {
         super("ground_damage_circle", System.nanoTime());
