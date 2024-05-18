@@ -53,6 +53,7 @@ public class BoxCollider extends PolygonCollider {
     public void drawCollider(GraphicsContext gc, Vector screenPos) {
         ArrayList<Vector> vertices = getTransformedVertices();
         // Render
+        gc.save();
         gc.beginPath();
         gc.moveTo(screenPos.getX() + vertices.get(0).getX(), screenPos.getY() + vertices.get(0).getY());
         for (int i = 1; i < 4; i++) {
@@ -62,6 +63,7 @@ public class BoxCollider extends PolygonCollider {
         gc.lineTo(screenPos.getX() + vertices.get(0).getX(), screenPos.getY() + vertices.get(0).getY());
         gc.setStroke(Paint.valueOf("green"));
         gc.stroke();
+        gc.restore();
     }
 
     /**

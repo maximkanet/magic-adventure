@@ -74,11 +74,8 @@ public class Spawner extends Enemy {
     public void draw(GraphicsContext gc, Vector screenPos) {
         Vector textureCenter = screenPos.minus(new Vector(texture.getWidth() / 2, texture.getHeight() / 2));
         gc.drawImage(texture, textureCenter.getX(), textureCenter.getY());
-        gc.save();
-        gc.setFill(Paint.valueOf("red"));
-        gc.fillRect(screenPos.getX() - collider.getWidth() / 2, screenPos.getY() - collider.getHeight() / 2,
-                healthPoints, 10);
-        gc.restore();
+        Vector hpPos = new Vector(screenPos.getX() - collider.getWidth() / 2, screenPos.getY() - collider.getHeight() / 2);
+        drawHealthPoints(gc, hpPos);
         if (Debug.isDebug) {
             collider.drawCollider(gc, screenPos);
             drawAxis(gc, screenPos);

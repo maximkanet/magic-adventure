@@ -2,6 +2,8 @@ package com.zavadmak.game;
 
 import com.zavadmak.game.physics.BoxCollider;
 import com.zavadmak.game.utils.Vector;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Paint;
 
 public abstract class Entity extends GameObject {
     /**
@@ -18,6 +20,7 @@ public abstract class Entity extends GameObject {
      * The entity health points
      */
     protected double healthPoints = 10;
+    protected double maxHealthPoints = 100;
 
     /**
      * The entity status
@@ -76,4 +79,25 @@ public abstract class Entity extends GameObject {
     }
 
     abstract public void move();
+
+    public void drawHealthPoints(GraphicsContext gc, Vector screenPos) {
+        double maxHpPanelWidth = 60;
+        double width = scaleValueByIntervals(healthPoints * 100 / maxHealthPoints,
+                0, maxHealthPoints,
+                0, maxHpPanelWidth);
+        double height = 10;
+        gc.save();
+        gc.setFill(Paint.valueOf("red"));
+        gc.fillRect(
+                screenPos.getX(), screenPos.getY(),
+                width, height);
+        gc.strokeRect(screenPos.getX(), screenPos.getY(), maxHpPanelWidth, height);
+        gc.setStroke(Paint.valueOf("black"));
+        gc.stroke();
+        gc.restore();
+    }
+
+    private double scaleValueByIntervals(double x, double min, double max, double newMin, double newMax) {
+        return (x - min) / (max - min) * (newMax - newMin) + newMin;
+    }
 }

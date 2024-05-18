@@ -133,12 +133,8 @@ public class Skeleton extends Enemy {
         gc.drawImage(texture, -materialCenter.getX(), -materialCenter.getY(), texture.getWidth(), texture.getHeight());
         gc.restore();
 
-        gc.save();
-        gc.setFill(Paint.valueOf("red"));
         Vector hpPos = screenPos.minus(materialCenter).minus(0, 10);
-        gc.fillRect(hpPos.getX(), hpPos.getY(), healthPoints, 10);
-        gc.restore();
-
+        drawHealthPoints(gc, hpPos);
 
         if (Debug.isDebug) {
             drawAxis(gc, screenPos);
