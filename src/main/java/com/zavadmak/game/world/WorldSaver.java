@@ -1,6 +1,7 @@
 package com.zavadmak.game.world;
 
 import com.zavadmak.game.GameObject;
+import com.zavadmak.game.MagicAdventure;
 import com.zavadmak.game.domain.Player;
 import com.zavadmak.game.domain.spawners.Spawner;
 import com.zavadmak.game.utils.Vector;
@@ -17,7 +18,7 @@ public class WorldSaver {
     private static final Logger LOGGER = Logger.getLogger(WorldSaver.class.getName());
 
     public static void save(String levelId) {
-        save(levelId, "saves");
+        save(levelId, MagicAdventure.SAVES_FOLDER);
     }
 
     public static void save(String levelId, String folder) {

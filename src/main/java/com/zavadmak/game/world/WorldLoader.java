@@ -1,6 +1,7 @@
 package com.zavadmak.game.world;
 
 import com.zavadmak.game.GameObject;
+import com.zavadmak.game.MagicAdventure;
 import com.zavadmak.game.domain.Player;
 import com.zavadmak.game.domain.Smith;
 import com.zavadmak.game.domain.items.Item;
@@ -72,7 +73,7 @@ public class WorldLoader {
      * @param id The level id
      */
     public static void loadLevel(String id) {
-        loadLevel(id, "scenarios", "saves");
+        loadLevel(id, MagicAdventure.SCENARIOS_FOLDER, MagicAdventure.SAVES_FOLDER);
     }
 
     /**
